@@ -103,6 +103,8 @@ This demo showcases various Cloudinary transformations:
 
 There is an optional Cloudinary transformation quiz. Add `?quiz=true` to the URL to show it (for example for booth prizes or swag). Scores of **80% or higher** (4 of 5 correct) are treated as eligible for swag in the app UI.
 
+Every submitted quiz (pass or fail, retakes included) is appended to a tab named `Quiz-<event>` in the challenge spreadsheet, created on first use via [`netlify/functions/submit-quiz.js`](netlify/functions/submit-quiz.js). Columns: `timestamp, event, score, total, percent, passed, missed, unanswered`. The event comes from `?event=` (default `CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT`), e.g. `?quiz=true&event=WAD2027Berlin`.
+
 ## Prize challenge lab
 
 The **Prize challenge** control scrolls to `#prize-lab`, sets `?challenge=true`, and adds an **`event`** slug from each button’s `data-event` (default in `CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT`). Example: `?challenge=true&event=ATO2026`.

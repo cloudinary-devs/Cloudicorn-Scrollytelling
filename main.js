@@ -18,8 +18,8 @@ const CONFIG = {
     TOTAL_QUESTIONS: 5,
     /** Min correct answers for swag (4/5 = 80%). */
     PASSING_SCORE: 4,
-    /** utm.io link hit (fire-and-forget) on submit, to capture quiz completions. */
-    COMPLETION_TRACKING_URL: 'https://link.cloudinary.com/urh17',
+    /** Netlify function that appends each submitted quiz to a per-event Google Sheet tab. */
+    SUBMIT_ENDPOINT: '/.netlify/functions/submit-quiz',
     CORRECT_ANSWERS: {
       q1: 'a', // f_auto / q_auto (first scrolly step — optimized delivery)
       q2: 'b', // e_gen_recolor (Generative Colorize step)
@@ -1317,9 +1317,9 @@ const QuizSystem = {
 
   handleSubmit: () => {
     let score = 0;
+    const missed = [];
+    const unanswered = [];
     const { TOTAL_QUESTIONS, CORRECT_ANSWERS } = CONFIG.QUIZ;
-
-    QuizSystem.trackCompletion();
 
     // Reset visual feedback
     QuizSystem.resetVisualFeedback();
@@ -1336,11 +1336,13 @@ const QuizSystem = {
         if (isCorrect) {
           score++;
         } else {
+          missed.push(`q${i}`);
           selectedLabel.classList.remove('bg-gray-700/50');
           selectedLabel.classList.add('bg-red-600/30', 'border-red-500');
           questionDiv.classList.add('border-red-500');
         }
       } else {
+        unanswered.push(`q${i}`);
         questionDiv.classList.add('border-red-500');
       }
     }
@@ -1349,17 +1351,32 @@ const QuizSystem = {
     const percentage = (score / TOTAL_QUESTIONS) * 100;
     QuizSystem.elements.score.textContent = `Score: ${score}/${TOTAL_QUESTIONS} (${percentage}%)`;
     
+    QuizSystem.submitResult({ score, missed, unanswered });
     QuizSystem.showResults(score);
     QuizSystem.displayResults();
     QuizSystem.scrollToResults();
   },
 
-  /** Fire-and-forget hit to the utm.io link so quiz completions get captured there, without navigating the user away. */
-  trackCompletion: () => {
+  /** Fire-and-forget: log this attempt to the event's sheet tab. Must never block showing results. */
+  submitResult: ({ score, missed, unanswered }) => {
     try {
-      fetch(CONFIG.QUIZ.COMPLETION_TRACKING_URL, { mode: 'no-cors', keepalive: true });
-    } catch {
-      /* best-effort; never block quiz submission */
+      const { SUBMIT_ENDPOINT, TOTAL_QUESTIONS, PASSING_SCORE } = CONFIG.QUIZ;
+      fetch(SUBMIT_ENDPOINT, {
+        method: 'POST',
+        mode: 'cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: URLUtils.getParameter('event') || CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT,
+          score,
+          total: TOTAL_QUESTIONS,
+          passed: score >= PASSING_SCORE,
+          missed,
+          unanswered
+        })
+      }).catch((err) => console.warn('Quiz result not saved:', err));
+    } catch (err) {
+      console.warn('Quiz result not saved:', err);
     }
   },
 
@@ -1542,7 +1559,8 @@ const SiteNavigation = {
 
   goToQuiz: (e) => {
     if (e) e.preventDefault();
-    URLUtils.setSearchParams({ quiz: 'true', challenge: null, event: null, demo: null });
+    // Keep event from the URL so quiz results land in that event's sheet tab.
+    URLUtils.setSearchParams({ quiz: 'true', challenge: null, demo: null });
     QuizSystem.updateQuizSectionVisibility();
     ChallengeLab.updatePrizeLabVisibility();
     SiteNavigation.updateDemoScrollyVisibility();
