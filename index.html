@@ -26,7 +26,7 @@
                   class="inline-flex items-center justify-center rounded-lg border border-purple-400/60 bg-purple-600/40 px-2 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-purple-600/70 active:bg-purple-600 min-h-[44px] sm:min-h-0 flex-1 sm:flex-none sm:max-w-none">
             Quiz 4 swag
           </button>
-          <button type="button" data-nav-action="challenge" data-event="ATO2026"
+          <button type="button" data-nav-action="challenge"
                   class="inline-flex items-center justify-center rounded-lg border border-blue-400/60 bg-blue-600/40 px-2 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-blue-600/70 active:bg-blue-600 min-h-[44px] sm:min-h-0 flex-1 sm:flex-none sm:max-w-none">
             Challenge
           </button>
@@ -54,61 +54,13 @@
     <!-- Starfield Canvas -->
     <canvas id="starfield" class="fixed inset-0 pointer-events-none z-0"></canvas>
     
-    <!-- Landing: single wizard (demo / quiz / challenge) -->
-    <div id="landing-hero" class="bg-gradient-to-br from-black to-purple-900 text-white py-8 md:py-10 relative z-10 border-b border-gray-700">
-      <div class="max-w-2xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <ol class="space-y-4 list-none p-0 m-0" aria-label="Experiences">
-            <li class="rounded-2xl border border-emerald-500/25 bg-emerald-950/20 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div class="flex items-start gap-4 min-w-0">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 text-emerald-200 font-bold border border-emerald-400/40" aria-hidden="true">1</span>
-                <div class="min-w-0">
-                  <h4 class="text-lg font-semibold text-white">Interactive demo</h4>
-                  <p class="text-sm text-gray-400 mt-1">Explore image and video transformations.</p>
-                </div>
-              </div>
-              <button type="button" data-nav-action="demo"
-                class="inline-flex w-full sm:w-auto shrink-0 items-center justify-center rounded-lg border border-emerald-400/60 bg-emerald-600/50 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-600/80 focus:outline-none focus:ring-2 focus:ring-emerald-400 min-h-[44px] sm:min-w-[10rem]">
-                Open demo
-              </button>
-            </li>
-            <li class="rounded-2xl border border-purple-500/25 bg-purple-950/20 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div class="flex items-start gap-4 min-w-0">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple-500/25 text-purple-200 font-bold border border-purple-400/40" aria-hidden="true">2</span>
-                <div class="min-w-0">
-                  <h4 class="text-lg font-semibold text-white">Quiz for swag</h4>
-                  <p class="text-sm text-gray-400 mt-1">Five questions for swag!</p>
-                </div>
-              </div>
-              <button type="button" data-nav-action="quiz"
-                class="inline-flex w-full sm:w-auto shrink-0 items-center justify-center rounded-lg border border-purple-400/60 bg-purple-600/50 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-purple-600/80 focus:outline-none focus:ring-2 focus:ring-purple-400 min-h-[44px] sm:min-w-[10rem]">
-                Open quiz
-              </button>
-            </li>
-            <li class="rounded-2xl border border-blue-500/25 bg-blue-950/20 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div class="flex items-start gap-4 min-w-0">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-500/25 text-blue-200 font-bold border border-blue-400/40" aria-hidden="true">3</span>
-                <div class="min-w-0">
-                  <h4 class="text-lg font-semibold text-white">Challenge</h4>
-                  <p class="text-sm text-gray-400 mt-1">Edit URLs, validate previews, and submit to enter to win a prize.</p>
-                </div>
-              </div>
-              <button type="button" data-nav-action="challenge" data-event="ATO2026"
-                class="inline-flex w-full sm:w-auto shrink-0 items-center justify-center rounded-lg border border-blue-400/60 bg-blue-600/50 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-600/80 focus:outline-none focus:ring-2 focus:ring-blue-400 min-h-[44px] sm:min-w-[10rem]">
-                Open challenge
-              </button>
-            </li>
-          </ol>
-         
-      </div>
-    </div>
-
     <div id="demo-scrolly" class="hidden scroll-mt-16">
-    <div id="scrolly-columns" class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div id="scrolly-columns" class="max-w-full mx-auto pt-8 md:pt-12 px-4 sm:px-6 lg:px-8 relative z-10">
       <!-- Responsive Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
 
         <!-- Image Column - Sticky on desktop, normal on mobile -->
-        <div id="image-col" class="lg:sticky lg:top-20 lg:h-screen lg:flex lg:items-start lg:justify-center lg:pt-4 order-1">
+        <div id="image-col" class="lg:sticky lg:top-28 lg:h-screen lg:flex lg:items-start lg:justify-center lg:pt-4 order-1">
           <div class="w-full max-w-sm lg:max-w-lg mx-auto lg:mt-2 lg:mb-20 relative">
                         <img id="main-image" alt="Scrollytelling Image" 
                  class="w-full rounded-xl object-cover opacity-0">

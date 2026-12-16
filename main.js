@@ -48,16 +48,11 @@ const CONFIG = {
    * Override with <meta name="challenge-submit-endpoint" content="..."> if needed.
    */
   PRIZE_CHALLENGE: {
-    DEFAULT_EVENT: 'event',
+    DEFAULT_EVENT: 'WAD2027Berlin',
     /** Delivery public ID for prize lab URLs (sample lifestyle asset; not the demo Cloudicorn). */
     PUBLIC_ID: 'main-sample.png',
     /** Default POST target (relative works on Netlify and in `netlify dev`). */
     SUBMIT_ENDPOINT: '/.netlify/functions/submit-challenge',
-    EVENT_LABELS: {
-      devworld: 'DevWorld',
-      demo: 'Local / dev (legacy)',
-      ATO2026: 'ATO2026'
-    },
     TASKS: [
       {
         id: 'generativeBackgroundReplace',
@@ -328,8 +323,7 @@ const ChallengeLab = {
 
   syncEventDisplay: () => {
     const raw = URLUtils.getParameter('event') || CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT;
-    const label =
-      CONFIG.PRIZE_CHALLENGE.EVENT_LABELS[raw] || raw || CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT;
+    const label = raw;
     const el = document.getElementById('prize-event-display');
     if (el) {
       el.textContent = label;
@@ -503,8 +497,7 @@ const ChallengeLab = {
     }
 
     const eventId = URLUtils.getParameter('event') || CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT;
-    const eventLabel =
-      CONFIG.PRIZE_CHALLENGE.EVENT_LABELS[eventId] || eventId || CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT;
+    const eventLabel = eventId;
 
     const payload = {
       event: eventId,
@@ -1514,7 +1507,8 @@ const SiteNavigation = {
   updateDemoScrollyVisibility: () => {
     const el = document.getElementById('demo-scrolly');
     if (!el) return;
-    if (URLUtils.hasParameter('demo', 'true')) {
+    const otherActive = URLUtils.hasParameter('quiz', 'true') || URLUtils.hasParameter('challenge', 'true');
+    if (!otherActive) {
       el.classList.remove('hidden');
     } else {
       el.classList.add('hidden');
@@ -1557,11 +1551,8 @@ const SiteNavigation = {
 
   goToChallenge: (e) => {
     if (e) e.preventDefault();
-    const raw = e?.currentTarget?.dataset?.event;
-    const ev =
-      raw !== undefined && String(raw).trim() !== ''
-        ? String(raw).trim()
-        : CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT;
+    // Keep the event from the current URL (e.g. a shared QR link); otherwise use the one default in CONFIG.
+    const ev = URLUtils.getParameter('event') || CONFIG.PRIZE_CHALLENGE.DEFAULT_EVENT;
     URLUtils.setSearchParams({ challenge: 'true', quiz: null, demo: null, event: ev });
     QuizSystem.updateQuizSectionVisibility();
     ChallengeLab.updatePrizeLabVisibility();
